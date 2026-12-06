@@ -7,19 +7,20 @@
     { id: 'week', href: '#week', label: '⑤ 周计划闭环' },
     { id: 'focus', href: '#focus', label: '⑥ 专注钟' },
     { id: 'growth', href: '#growth', label: '⑦ 成长足迹' },
+    { id: 'zhihu-sim', action: 'open-zhihu-sim', label: '⑧ 知乎模拟 ★' },
   ];
 
   const TIPS = {
-    home: '【主页总览】星空横幅 + 单行名言条，双列排布学习数据、本周概览、固定可滚动「时段与固定约定」、月日程/未来日程及成长/收藏入口；左侧导航栏边缘支持直接左右拖动调宽窄！',
+    home: '【主页总览】星空横幅内置「我的知乎」按钮，底部并排展示「我的知乎联动」「成长足迹」「我的收藏」三栏入口（仅走官方检索，不索取知乎密码/Cookie）；左侧导航栏边缘支持直接左右拖动调宽窄！',
     today: '【我的一天】顶部紧凑日期条 + 「✧ 今日打卡」按钮，今日任务清单与今日日程采用固定高度框内滚动，左右两列底部严格对齐。',
     reports: '【学习报告】上方为 4 格 KPI 与三列同排紧凑分析（趋势 / 分科投入 / 12周足迹）；「每日明细」与「✎ 写复盘 / 归档本期」均收作小按钮弹窗，下方全宽舒展「报告归档」便于精读。',
     bank: '【80 题库】关键词搜索自动高亮命中词（如搜「表达式」），且命中的专题仍支持点击标题随时展开或收起。',
-    week: '【每周计划】周目标卡完整显示并支持点击看关联任务详情；「脚印」统计周目标达成数；「沿用上周」支持「↺ 复原原安排」；底部两列等高对齐。',
+    week: '【每周计划】周目标卡完整显示并支持点击看关联任务详情；「脚印」统计周目标达成数；点「去练习 ›」→「按知乎材料练习与复盘」→「模拟知乎帖子回放（无需密钥）」即可体验 4 条模拟知乎帖子与证据改写周计划！',
     focus: '【番茄专注钟】支持「关联学科」选择：选中带学科的任务时自动锁定任务学科，自由专注或选中无学科任务时可自由切换学科。',
     growth: '【成长足迹】「经验记录」收为右上角小按钮，点击弹窗查看全部 110 条成长流水。',
     phases: '【阶段目标】3 列横向阶段轴（01 夯实基础 → 02 专项攻克 → 03 跨情境迁移），点「查看明细」弹窗看任务清单。',
     settings: '【个人设置】4 个分类标签页（基础资料与节奏 / 外观与陪伴 / 声音与专注 / 存储与默认），双列一屏可览。',
-    notes: '【方法笔记】支持按学科与关键词检索高亮，一键「用这份笔记出题」联动变式练习。',
+    notes: '【方法笔记】已预置 3 篇带「知乎模拟出处」的示范摘记（控制变量、比例与分母、二分查找），支持筛选、搜索高亮与一键「用这份笔记出题」联动变式练习。',
   };
 
   const CLOSED_KEY = 'mengyanJudgePopupClosed';
@@ -122,7 +123,7 @@
       <div class="judge-popup-body">
         <p class="judge-popup-loc">用真实作答证据自动改写下周计划的离线闭环系统（无需 API Key）</p>
         <div class="judge-popup-steps">
-          ${STEPS.map(s => `<a class="judge-step-btn" data-step="${s.id}" href="${s.href}">${s.label}</a>`).join('')}
+          ${STEPS.map(s => s.action ? `<button type="button" class="judge-step-btn judge-step-btn-zhihu" data-action="${s.action}">${s.label}</button>` : `<a class="judge-step-btn" data-step="${s.id}" href="${s.href}">${s.label}</a>`).join('')}
         </div>
         <p class="judge-popup-tip" id="judge-guide-tip"></p>
       </div>
@@ -143,6 +144,15 @@
     card.querySelector('#judge-popup-close').addEventListener('click', e => {
       e.stopPropagation();
       setPopupOpen(false);
+    });
+
+    card.addEventListener('click', e => {
+      const actBtn = e.target?.closest?.('[data-action="open-zhihu-sim"]');
+      if (actBtn) {
+        e.preventDefault();
+        setPopupOpen(false);
+        window.dispatchEvent(new CustomEvent('judge-open-zhihu-sim'));
+      }
     });
 
     window.addEventListener('judge-guide-toggle', () => {

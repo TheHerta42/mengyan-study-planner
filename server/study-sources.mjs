@@ -42,12 +42,59 @@ export async function searchOfficialZhihu(query,limit,signal) {
   return {status:items.length ? 'ok' : 'empty',items};
 }
 
-function simulatedSource() {
-  return {status:'ok',items:[{sourceId:'simulation:evidence-method',version:'v1',simulated:true,
-    canonicalUrl:'http://127.0.0.1/fixture/evidence-method',author:'梦研项目组（模拟）',
-    title:'怎样用题干中的变化解释自己的选择',contentType:'excerpt',
-    excerpt:'先找出前后都保持不变的一项条件，再找出改变的一项条件和随后的可观察结果。用这两条事实解释自己的选择；如果另一种解释需要一个题中没有给出的事实，就写清还缺什么。',
-    permissions:{metadata:true,display:true,model:true,persist:true}}]};
+const simulatedPosts = [
+  {
+    sourceId:'simulation:zhihu-control-variables',version:'v1',simulated:true,
+    canonicalUrl:'http://127.0.0.1/fixture/zhihu-sim/control-variables',
+    author:'林知行 · 物理与实验方法专栏（模拟知乎答主）',
+    title:'【模拟知乎专栏】如何用控制变量法从实验观察得出结论？别再把相关当因果',
+    keywords:['控制变量','实验','观察','屋檐','雨水','雨量','因果','不变','条件','遮挡'],
+    contentType:'excerpt',
+    excerpt:'【声明：离线模拟知乎帖子示例，非真实抓取】分析对比实验时，先圈出前后保持不变的条件（例如同一容器、相同降雨量与未满上限），再标出唯一刻意改变的变量（有无遮挡）及对应的可观察结果。只有把“不变条件 + 变动条件 + 观测差异”连成一句完整依据，结论才站得住脚；如果另一种解释依赖题干未给出的新假设，要明确写清缺少哪条验证事实。',
+    permissions:{metadata:true,display:true,model:true,persist:true},
+  },
+  {
+    sourceId:'simulation:zhihu-compare-explanations',version:'v1',simulated:true,
+    canonicalUrl:'http://127.0.0.1/fixture/zhihu-sim/compare-explanations',
+    author:'陈思辨 · 科学推理答主（模拟知乎答主）',
+    title:'【模拟知乎回答】面对两种竞争性解释，怎样找到能区分它们的关键事实？',
+    keywords:['解释','替代','竞争','反证','排除','比较','依据','判断','容量','实验'],
+    contentType:'excerpt',
+    excerpt:'【声明：离线模拟知乎帖子示例，非真实抓取】遇到两种都能自圆其说的替代解释时，不要凭直觉选听起来更顺耳的那一个。正确做法是并排写出两种解释各自预测的现象，再去题干里反查那条“只能支持甲、不能支持乙”的区分条件——例如同一只桶两次均未装满，就直接排除了容量变大解释。',
+    permissions:{metadata:true,display:true,model:true,persist:true},
+  },
+  {
+    sourceId:'simulation:zhihu-check-denominator',version:'v1',simulated:true,
+    canonicalUrl:'http://127.0.0.1/fixture/zhihu-sim/check-denominator',
+    author:'周数理 · 概率统计专栏（模拟知乎答主）',
+    title:'【模拟知乎专栏】统计与比例比较总踩坑？先核对分母和样本基数再下结论',
+    keywords:['比例','分母','概率','基数','样本','发生率','通过率','调查表','数据','统计'],
+    contentType:'excerpt',
+    excerpt:'【声明：离线模拟知乎帖子示例，非真实抓取】看到“甲班出错 8 次、乙班出错 5 次”千万别急着下结论：不同总人数下，绝对次数完全不能替代发生率。做比例判断前先分别列出两组的分子和分母，同时警惕分层合并引发的辛普森悖论。',
+    permissions:{metadata:true,display:true,model:true,persist:true},
+  },
+  {
+    sourceId:'simulation:zhihu-binary-search',version:'v1',simulated:true,
+    canonicalUrl:'http://127.0.0.1/fixture/zhihu-sim/binary-search',
+    author:'陆算子 · 算法与数据结构答主（模拟知乎答主）',
+    title:'【模拟知乎回答】二分查找边界条件总写错？用左闭右开不变量一次讲透',
+    keywords:['二分','边界','区间','循环','算法','数组','查找','不变量','lower_bound','计算机'],
+    contentType:'excerpt',
+    excerpt:'【声明：离线模拟知乎帖子示例，非真实抓取】写 lower_bound 最稳的做法是固定左闭右开区间 [lo, hi) 与循环条件 lo < hi：每次比较只排除不可能区间，最后收敛到首个大于等于目标的位置。提交前务必手工过一遍空数组、全小于目标和全大于目标三类极端边界。',
+    permissions:{metadata:true,display:true,model:true,persist:true},
+  },
+];
+
+function simulatedSource(query = '', limit = 6) {
+  const q = String(query || '').toLowerCase();
+  const scored = simulatedPosts.map((post, idx) => {
+    const score = post.keywords.reduce((acc, kw) => acc + (q.includes(kw.toLowerCase()) ? 1 : 0), 0);
+    const {keywords: _k, ...item} = post;
+    return {item, score, idx};
+  });
+  scored.sort((a, b) => b.score - a.score || a.idx - b.idx);
+  const count = Math.max(1, Math.min(simulatedPosts.length, Number(limit) || 6));
+  return {status:'ok',items:scored.slice(0, count).map(entry => entry.item)};
 }
 
 function canonicalUrl(value,simulated) {

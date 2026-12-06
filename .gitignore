@@ -15,3 +15,14 @@ profile/data/.mengyan-writer.sqlite-journal
 Thumbs.db
 desktop.ini
 *.log
+
+
+# 本地运行生成的 SQLite WAL、自动备份、题库镜像与本机加密密钥
+profile/data/mengyan.sqlite-shm
+profile/data/mengyan.sqlite-wal
+profile/data/backups/
+profile/data/credentials/
+profile/data/题库/
+
+# 编辑器与 AI 助手工作缓存
+.workbuddy-ai/
