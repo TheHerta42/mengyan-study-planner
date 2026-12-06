@@ -1,0 +1,23 @@
+{
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "updatedAt": "2026-11-30T00:00:00.000Z",
+  "version": 2,
+  "type": "条件概率",
+  "subject": "数学",
+  "id": "demo-q-2-0",
+  "kind": "question",
+  "origin": "generated",
+  "sourceLabel": "离线原创样例",
+  "selectedNoteId": "demo-note-2",
+  "topic": "条件概率",
+  "prompt": "【基础】袋中有 3 个红球、4 个蓝球。无放回抽两次，已知第一次红球，第二次红球的概率是多少？",
+  "answer": "2/6",
+  "mark": "correct",
+  "remark": "",
+  "revealedAt": "2026-11-30T00:00:00.000Z",
+  "planId": "demo-plan-2",
+  "taskId": "study-plan:d373f8466ee7cb16951e58874df7465e6de866a3",
+  "week": "2026-11-30",
+  "solution": "2/6",
+  "explanation": "第一次红球已取走，剩余红球 2 个，总球 6 个，所以概率为 2/6。"
+}

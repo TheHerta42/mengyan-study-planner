@@ -1,0 +1,23 @@
+{
+  "createdAt": "2026-12-03T00:00:00.000Z",
+  "updatedAt": "2026-12-03T00:00:00.000Z",
+  "version": 2,
+  "type": "栈与表达式",
+  "subject": "计算机",
+  "id": "demo-q-6-2",
+  "kind": "question",
+  "origin": "generated",
+  "sourceLabel": "离线原创样例",
+  "selectedNoteId": "demo-note-6",
+  "topic": "栈与表达式",
+  "prompt": "【错因辨析】求后缀表达式“11 3 - 2 /”的值，写出每步栈。",
+  "answer": "-4，弹出的数字顺序反了。",
+  "mark": "wrong",
+  "remark": "样例错答。订正依据：依次为 [11]、[11,3]、[8]、[8,2]、[4]。减法为 (11)-3，除法为 8/2。",
+  "revealedAt": "2026-12-03T00:00:00.000Z",
+  "planId": "demo-plan-6",
+  "taskId": "study-plan:8ce2d3f229a01db2db03107fd131b4e611f47944",
+  "week": "2026-11-30",
+  "solution": "4",
+  "explanation": "依次为 [11]、[11,3]、[8]、[8,2]、[4]。减法为 (11)-3，除法为 8/2。"
+}

@@ -1,0 +1,23 @@
+{
+  "createdAt": "2026-12-03T00:00:00.000Z",
+  "updatedAt": "2026-12-03T00:00:00.000Z",
+  "version": 2,
+  "type": "匀变速运动",
+  "subject": "物理",
+  "id": "demo-q-4-3",
+  "kind": "question",
+  "origin": "generated",
+  "sourceLabel": "离线原创样例",
+  "selectedNoteId": "demo-note-4",
+  "topic": "匀变速运动",
+  "prompt": "【订正】物体初速度 6 m/s，沿速度方向加速度 2 m/s²，运动 4 s，求位移和末速度。",
+  "answer": "位移 56 m。",
+  "mark": "wrong",
+  "remark": "样例错答。订正依据：s=(6)×4+½×2×4²=40 m；v=6+2×4=14 m/s。全过程速度为正。",
+  "revealedAt": "2026-12-03T00:00:00.000Z",
+  "planId": "demo-plan-4",
+  "taskId": "study-plan:cdb7b126c10c02e8770b132e7eb333deba58d8d0",
+  "week": "2026-11-30",
+  "solution": "位移 40 m，末速度 14 m/s。",
+  "explanation": "s=(6)×4+½×2×4²=40 m；v=6+2×4=14 m/s。全过程速度为正。"
+}

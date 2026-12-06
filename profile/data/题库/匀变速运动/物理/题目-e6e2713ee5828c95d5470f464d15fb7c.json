@@ -1,0 +1,23 @@
+{
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "updatedAt": "2026-11-30T00:00:00.000Z",
+  "version": 2,
+  "type": "匀变速运动",
+  "subject": "物理",
+  "id": "demo-q-4-0",
+  "kind": "question",
+  "origin": "generated",
+  "sourceLabel": "离线原创样例",
+  "selectedNoteId": "demo-note-4",
+  "topic": "匀变速运动",
+  "prompt": "【基础】物体初速度 3 m/s，沿速度方向加速度 2 m/s²，运动 1 s，求位移和末速度。",
+  "answer": "位移 4 m，末速度 5 m/s。",
+  "mark": "correct",
+  "remark": "",
+  "revealedAt": "2026-11-30T00:00:00.000Z",
+  "planId": "demo-plan-4",
+  "taskId": "study-plan:4f47cec3d16148a79b27984b955dc53f1cc76510",
+  "week": "2026-11-30",
+  "solution": "位移 4 m，末速度 5 m/s。",
+  "explanation": "s=(3)×1+½×2×1²=4 m；v=3+2×1=5 m/s。全过程速度为正。"
+}

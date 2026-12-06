@@ -1,0 +1,20 @@
+{
+  "createdAt": "2026-12-04T00:00:00.000Z",
+  "updatedAt": "2026-12-04T00:00:00.000Z",
+  "version": 2,
+  "type": "一元一次方程",
+  "subject": "数学",
+  "id": "demo-q-0-5",
+  "kind": "question",
+  "origin": "generated",
+  "sourceLabel": "离线原创样例",
+  "selectedNoteId": "demo-note-0",
+  "topic": "一元一次方程",
+  "prompt": "【迁移】解方程 8(x-2)+3=8x-13 是否有唯一解？说明原因。",
+  "answer": "",
+  "mark": "unmarked",
+  "remark": "",
+  "planId": "demo-plan-0",
+  "taskId": "study-plan:7b105150d0e2a51582ae051f10300f187bb00e81",
+  "week": "2026-11-30"
+}

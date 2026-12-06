@@ -1,0 +1,20 @@
+{
+  "createdAt": "2026-12-06T00:00:00.000Z",
+  "updatedAt": "2026-12-06T00:00:00.000Z",
+  "version": 2,
+  "type": "控制变量",
+  "subject": "科学推理",
+  "id": "demo-q-8-5",
+  "kind": "question",
+  "origin": "generated",
+  "sourceLabel": "离线原创样例",
+  "selectedNoteId": "demo-note-8",
+  "topic": "控制变量",
+  "prompt": "【迁移】同种植物随机分两组，每组 11 株。土壤、光照和浇水相同，甲施肥乙不施肥，四周后甲平均增高 14 cm，乙 9 cm。结论与推广限制是什么？",
+  "answer": "",
+  "mark": "unmarked",
+  "remark": "",
+  "planId": "demo-plan-8",
+  "taskId": "study-plan:9c2009126f42ea73a3f1b71684c5bfe79adad81a",
+  "week": "2026-11-30"
+}

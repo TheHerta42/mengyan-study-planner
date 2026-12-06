@@ -1,0 +1,23 @@
+{
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "updatedAt": "2026-11-30T00:00:00.000Z",
+  "version": 2,
+  "type": "二次函数最值",
+  "subject": "数学",
+  "id": "demo-q-1-0",
+  "kind": "question",
+  "origin": "generated",
+  "sourceLabel": "离线原创样例",
+  "selectedNoteId": "demo-note-1",
+  "topic": "二次函数最值",
+  "prompt": "【基础】求 f(x)=(x-1)²+4 在区间 [2,5] 的最小值及取得位置。",
+  "answer": "最小值 5，在 x=2 取得。",
+  "mark": "correct",
+  "remark": "",
+  "revealedAt": "2026-11-30T00:00:00.000Z",
+  "planId": "demo-plan-1",
+  "taskId": "study-plan:ba466a45055df51a279d357127fed2eb0ad22e23",
+  "week": "2026-11-30",
+  "solution": "最小值 5，在 x=2 取得。",
+  "explanation": "顶点 x=1 不在区间内。区间内 x-1>0，函数递增，左端点函数值为 1+4=5。"
+}

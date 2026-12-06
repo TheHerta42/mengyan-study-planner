@@ -1,0 +1,23 @@
+{
+  "createdAt": "2026-12-02T00:00:00.000Z",
+  "updatedAt": "2026-12-02T00:00:00.000Z",
+  "version": 2,
+  "type": "条件概率",
+  "subject": "数学",
+  "id": "demo-q-2-2",
+  "kind": "question",
+  "origin": "generated",
+  "sourceLabel": "离线原创样例",
+  "selectedNoteId": "demo-note-2",
+  "topic": "条件概率",
+  "prompt": "【错因辨析】袋中有 5 个红球、6 个蓝球。无放回抽两次，已知第一次红球，第二次红球的概率是多少？",
+  "answer": "5/11",
+  "mark": "wrong",
+  "remark": "样例错答。订正依据：第一次红球已取走，剩余红球 4 个，总球 10 个，所以概率为 4/10。",
+  "revealedAt": "2026-12-02T00:00:00.000Z",
+  "planId": "demo-plan-2",
+  "taskId": "study-plan:b718cacf3a238d45732023ffde899f03c47808e8",
+  "week": "2026-11-30",
+  "solution": "4/10",
+  "explanation": "第一次红球已取走，剩余红球 4 个，总球 10 个，所以概率为 4/10。"
+}

@@ -1,0 +1,20 @@
+{
+  "createdAt": "2026-12-04T00:00:00.000Z",
+  "updatedAt": "2026-12-04T00:00:00.000Z",
+  "version": 2,
+  "type": "二次函数最值",
+  "subject": "数学",
+  "id": "demo-q-1-7",
+  "kind": "question",
+  "origin": "generated",
+  "sourceLabel": "离线原创样例",
+  "selectedNoteId": "demo-note-1",
+  "topic": "二次函数最值",
+  "prompt": "【综合自测】求 f(x)=(x-8)²+11 在区间 [9,12] 的最小值及取得位置。",
+  "answer": "",
+  "mark": "unmarked",
+  "remark": "",
+  "planId": "demo-plan-1",
+  "taskId": "study-plan:82d6873c796ec4b99c84e9d6bc27380bb9f3cb69",
+  "week": "2026-11-30"
+}

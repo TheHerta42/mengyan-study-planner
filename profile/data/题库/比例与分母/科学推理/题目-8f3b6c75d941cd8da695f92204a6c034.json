@@ -1,0 +1,23 @@
+{
+  "createdAt": "2026-12-02T00:00:00.000Z",
+  "updatedAt": "2026-12-02T00:00:00.000Z",
+  "version": 2,
+  "type": "比例与分母",
+  "subject": "科学推理",
+  "id": "demo-q-9-1",
+  "kind": "question",
+  "origin": "generated",
+  "sourceLabel": "离线原创样例",
+  "selectedNoteId": "demo-note-9",
+  "topic": "比例与分母",
+  "prompt": "【巩固】甲班 12 人参加练习，其中 12 人通过；乙班 24 人参加，其中 17 人通过。谁的通过率高？能否据此断定教学方法更好？",
+  "answer": "甲班 100%，乙班 17/24，甲高；不能直接断定教学方法更好。",
+  "mark": "correct",
+  "remark": "",
+  "revealedAt": "2026-12-02T00:00:00.000Z",
+  "planId": "demo-plan-9",
+  "taskId": "study-plan:031bb1bfb5c9c133dd066b7052b74d232e60c32e",
+  "week": "2026-11-30",
+  "solution": "甲班 100%，乙班 17/24，甲高；不能直接断定教学方法更好。",
+  "explanation": "甲通过率为 1，乙分子 17 小于分母 24。人数、基础水平与选人方式可能不同，需要控制混杂或合理随机设计。"
+}

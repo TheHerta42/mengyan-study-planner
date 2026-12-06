@@ -1,0 +1,258 @@
+/* 姊︾爺瀛︿範 路 姣忓懆璁″垝椤甸《閮ㄩ潰鏉夸笌宸ヤ綔鍖洪噸鎺掞紙鍓嶇浼樺寲浜や粯锛?   浠呰鐩栧竷灞€涓庝俊鎭瘑搴︼紝涓嶆敼鍔ㄤ笟鍔″瓧娈典笌璁＄畻鍙ｅ緞銆?*/
+
+/* ---------- 椤堕儴甯稿紑闈㈡澘锛氬懆鐩爣 / 姣忔棩鎬绘椂闀?/ 缁熻 ---------- */
+.study-week-plan .week-extras {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 18px 15px;
+  margin: 0 0 .9rem;
+  box-shadow: var(--shadow);
+}
+.study-week-plan .week-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .9rem;
+  margin-bottom: .7rem;
+}
+.study-week-plan .week-panel-head h2 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+.study-week-plan .week-panel-head p {
+  margin: 0;
+  font-size: .76rem;
+  color: var(--muted);
+}
+
+.study-week-plan .week-extras .gentle-week-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: .7rem 1rem;
+  align-items: stretch;
+  margin: 0;
+}
+.study-week-plan .week-extras .weekly-goal-card { grid-area: 1 / 1; }
+.study-week-plan .week-extras .week-little-summary { grid-area: 1 / 2; }
+.study-week-plan .week-extras .schedule-card { grid-area: 2 / 1 / 3 / 3; }
+
+/* 鍛ㄧ洰鏍囧崱锛氬帇缂╃暀鐧斤紝绌烘€佷竴琛岃蛋瀹?*/
+.study-week-plan .week-extras .weekly-goal-card {
+  min-height: 0;
+  padding: 13px 15px 14px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+}
+.study-week-plan .week-extras .weekly-goal-card .card-heading {
+  margin: 0 0 .5rem;
+  gap: .4rem .6rem;
+  align-items: flex-start;
+}
+.study-week-plan .week-extras .weekly-goal-card .card-heading h2 { font-size: .95rem; }
+.study-week-plan .week-extras .weekly-goal-card .card-heading p {
+  font-size: .73rem;
+  margin: .15rem 0 0;
+}
+.study-week-plan .week-extras .weekly-goal-card .empty {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .1rem 0 .15rem;
+  text-align: left;
+}
+.study-week-plan .week-extras .weekly-goal-card .empty > span { display: none; }
+.study-week-plan .week-extras .weekly-goal-card .empty h3 {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: .84rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.study-week-plan .week-extras .weekly-goal-card .empty .button {
+  flex: 0 0 auto;
+  margin: 0;
+  min-height: 2rem;
+  padding: .28rem .7rem;
+  font-size: .78rem;
+  white-space: nowrap;
+}
+.study-week-plan .week-extras .weekly-goals {
+  max-height: 14.5rem;
+  min-height: 8.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  padding-right: .25rem;
+  scrollbar-gutter: stable;
+}
+.study-week-plan .week-extras .weekly-goal {
+  padding: .5rem .65rem;
+  gap: .55rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  align-items: center;
+}
+.study-week-plan .week-extras .weekly-goal strong { font-size: .87rem; line-height: 1.45; }
+
+/* 缁熻鍧楋細涓変釜鏁板瓧涓€鎺掓斁绋筹紝璁″垝涓庡疄闄呭垎寮€鏍?*/
+.study-week-plan .week-extras .week-little-summary {
+  margin: 0;
+  padding: 12px 14px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: .78rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.study-week-plan .week-extras .week-little-summary .card-heading { margin: 0 0 .45rem; align-items: flex-start; }
+.study-week-plan .week-extras .week-little-summary .card-heading h2 { font-size: .95rem; margin: 0; }
+.study-week-plan .week-extras .week-little-summary .card-heading p { font-size: .73rem; margin: .15rem 0 0; }
+.study-week-plan .week-extras .week-little-summary small {
+  display: block;
+  margin-top: .25rem;
+  font-size: .7rem;
+  line-height: 1.45;
+}
+
+/* 姣忓ぉ鐣欎竴鐐规椂闂达細涓冨ぉ妯帓锛屾杩涘櫒鏀剁獎 */
+.study-week-plan .week-extras .schedule-card {
+  padding: 12px 14px 12px;
+  border-radius: 14px;
+}
+.study-week-plan .week-extras .schedule-card .card-heading {
+  margin: 0 0 .45rem;
+  gap: .4rem .6rem;
+  align-items: flex-start;
+}
+.study-week-plan .week-extras .schedule-card .card-heading h2 { font-size: .93rem; }
+.study-week-plan .week-extras .schedule-card .card-heading p {
+  font-size: .72rem;
+  margin: .15rem 0 0;
+}
+.study-week-plan .week-extras .simple-week-schedule {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .45rem;
+}
+.study-week-plan .week-extras .schedule-day {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: .25rem;
+  padding: .38rem .45rem .42rem;
+  border-radius: 11px;
+  min-width: 0;
+}
+.study-week-plan .week-extras .schedule-day > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem;
+  flex: 0 0 auto;
+}
+.study-week-plan .week-extras .schedule-day b { font-size: .8rem; line-height: 1.3; }
+.study-week-plan .week-extras .schedule-day small { font-size: .65rem; line-height: 1.3; }
+.study-week-plan .week-extras .hour-stepper {
+  justify-content: space-between;
+  gap: .15rem;
+}
+.study-week-plan .week-extras .hour-stepper button {
+  flex: 0 0 auto;
+  width: 1.45rem;
+  height: 1.85rem;
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: .95rem;
+}
+.study-week-plan .week-extras .hour-stepper input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 1.85rem;
+  padding: .1rem .05rem;
+  font-size: .82rem;
+}
+.study-week-plan .week-extras .hour-stepper > span { flex: 0 0 auto; font-size: .62rem; }
+.study-week-plan .week-extras .schedule-footer {
+  margin-top: .55rem;
+  padding-top: .5rem;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.study-week-plan .week-extras .schedule-footer .button {
+  min-height: 2.1rem;
+  padding: .35rem .85rem;
+  font-size: .78rem;
+}
+
+/* ---------- 其余区域：左边本周安排，右边安排学习时段（等高对齐，零左下空白） ---------- */
+.study-week-plan .week-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: "agenda editor";
+  gap: .95rem 1.1rem;
+  align-items: stretch;
+}
+.study-week-plan .week-overview { grid-area: agenda; display: flex; flex-direction: column; min-width: 0; }
+.study-week-plan .week-editor { grid-area: editor; display: flex; flex-direction: column; min-width: 0; }
+.study-week-plan .week-overview > .card,
+.study-week-plan .week-editor > .card {
+  height: 100%;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+.study-week-plan .week-plan-list {
+  display: grid;
+  gap: .75rem;
+  max-height: 29rem;
+  overflow-y: auto;
+  padding-right: .25rem;
+  scrollbar-gutter: stable;
+  flex: 1 1 auto;
+}
+.study-week-plan .week-plan-list .confirmed-study-plan + .confirmed-study-plan { margin-top: 0; }
+.study-week-plan .week-overview .plan-task-list li { min-width: 0; }
+
+/* ---------- 窄窗与紧凑桌面 ---------- */
+@media (max-width: 1200px) {
+  .study-week-plan .week-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "agenda" "editor";
+    align-items: start;
+  }
+  .study-week-plan .week-extras .simple-week-schedule { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .study-week-plan .week-extras .gentle-week-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+  .study-week-plan .week-extras .weekly-goal-card { grid-area: auto; }
+  .study-week-plan .week-extras .week-little-summary { grid-area: auto; }
+  .study-week-plan .week-extras .schedule-card { grid-area: auto; }
+  .study-week-plan .week-extras .simple-week-schedule { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .study-week-plan .week-extras .week-little-summary > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  .study-week-plan .week-extras { box-shadow: none; }
+}
+
+
+
+/* 遗留问题修复：表单提示与计划时长上限 */
+.field-hint{margin:.35rem 0 0;font-size:.75rem;line-height:1.5;color:var(--muted);}
+.field-hint-warn{margin:.35rem 0 0;font-size:.75rem;line-height:1.5;color:#b4453a;font-weight:600;}
+.bank-form .field-hint{margin-top:.2rem;}
+.plan-task-edit .field-hint{grid-column:1 / -1;}

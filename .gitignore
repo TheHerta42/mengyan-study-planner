@@ -1,0 +1,17 @@
+# 随包 Node 运行时（约 88MB）。仓库不收录，运行请自备 Node.js 22.5+
+runtime/node.exe
+
+# 本机运行状态：绝对路径 / PID / 端口，首次启动会自动重建
+profile/instance.json
+profile/address.json
+profile/last-launch.json
+
+# 资料档独占锁，运行时生成
+profile/data/.mengyan-writer.sqlite
+profile/data/.mengyan-writer.sqlite-journal
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

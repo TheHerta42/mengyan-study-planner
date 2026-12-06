@@ -1,0 +1,20 @@
+{
+  "createdAt": "2026-12-05T00:00:00.000Z",
+  "updatedAt": "2026-12-05T00:00:00.000Z",
+  "version": 2,
+  "type": "导数与单调性",
+  "subject": "数学",
+  "id": "demo-q-3-4",
+  "kind": "question",
+  "origin": "generated",
+  "sourceLabel": "离线原创样例",
+  "selectedNoteId": "demo-note-3",
+  "topic": "导数与单调性",
+  "prompt": "【迁移】f(x)=x³-75x，求递增区间与局部极大值。",
+  "answer": "",
+  "mark": "unmarked",
+  "remark": "",
+  "planId": "demo-plan-3",
+  "taskId": "study-plan:c13a7d0c19b1e6dfd0b166e5463a5cd3fccc2686",
+  "week": "2026-11-30"
+}

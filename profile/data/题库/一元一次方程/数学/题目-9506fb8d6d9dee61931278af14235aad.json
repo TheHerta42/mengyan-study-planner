@@ -1,0 +1,23 @@
+{
+  "createdAt": "2026-12-02T00:00:00.000Z",
+  "updatedAt": "2026-12-02T00:00:00.000Z",
+  "version": 2,
+  "type": "一元一次方程",
+  "subject": "数学",
+  "id": "demo-q-0-3",
+  "kind": "question",
+  "origin": "generated",
+  "sourceLabel": "离线原创样例",
+  "selectedNoteId": "demo-note-0",
+  "topic": "一元一次方程",
+  "prompt": "【订正】解方程 6(x-2)+3=6x-9 是否有唯一解？说明原因。",
+  "answer": "x=0，只有一个解。",
+  "mark": "wrong",
+  "remark": "样例错答。订正依据：展开左边为 6x-9，两边恒等，任意实数都满足。不能消去 x 后直接写 x=0。",
+  "revealedAt": "2026-12-02T00:00:00.000Z",
+  "planId": "demo-plan-0",
+  "taskId": "study-plan:6cfb833b28fd88d897e9dd8b9e8d9509bbd93d41",
+  "week": "2026-11-30",
+  "solution": "无穷多解。",
+  "explanation": "展开左边为 6x-9，两边恒等，任意实数都满足。不能消去 x 后直接写 x=0。"
+}
