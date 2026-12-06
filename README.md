@@ -6,6 +6,19 @@
 - 10 个专题、80 道题库 + 10 篇笔记
 - 3 条学习约定，以及可直接点「去练习」的已确认周计划
 
+## 下载即用版
+
+不想装 Node.js 的话，直接下载完整便携包：
+
+**[梦研-评委体验版 v1.0.0](https://github.com/TheHerta42/mengyan-study-planner/releases/tag/v1.0.0)** · `mengyan-study-judge-v1.0.0.zip`（约 35 MB，内置 Node 运行时）
+
+解压后双击 `Start-Study.cmd` 即可，无需联网、无需 API Key。
+
+## 文档
+
+- [产品说明计划书](docs/梦研学习规划-产品说明计划书.md)
+- [项目阐述](docs/梦研学习规划-项目阐述.md)
+
 ## 快速开始
 
 需要 **Node.js 22.5 或更高版本**（推荐 24 LTS）——应用使用内置的 `node:sqlite`，低版本无法启动。
