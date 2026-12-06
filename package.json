@@ -14,9 +14,8 @@
     "dev": "node tools/dev.mjs",
     "server": "node server/main.mjs",
     "build": "node tools/build.mjs",
-    "build:study": ".\\runtime\\node.exe tools/build.mjs --edition study --output-root ../../构建",
-    "test": "node tools/run-tests.mjs",
-    "build:desktop": "node tools/build.mjs && node tools/package-desktop.mjs"
+    "build:study": "node tools/build.mjs --edition study",
+    "test": "node tools/run-tests.mjs"
   },
   "dependencies": {
     "react": "19.2.0",

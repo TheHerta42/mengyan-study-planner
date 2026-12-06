@@ -5,12 +5,14 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const reportRoot=path.resolve(process.env.MENGYAN_TEST_REPORT_DIR || path.join(root,'reports'));
-const tests=(await readdir(path.join(root,'tests'))).filter(n=>n.endsWith('.test.mjs')).map(n=>'tests/'+n);
-// The parent runner has already claimed this runtime. Keep the test files in
-// this process so the runner cannot fan out more native Node launches.
+const tests=(await readdir(path.join(root,'tests'))).filter(n=>n.endsWith('.test.mjs')).sort().map(n=>'tests/'+n);
+if(!tests.length)throw new Error('没有找到可执行的测试。');
 const stream=run({files:tests.map(file=>path.join(root,file)),isolation:'none',concurrency:1});
 let transcript='';
-for await (const chunk of stream.compose(tap)) transcript+=chunk;
+for await (const chunk of stream.compose(tap)){
+  transcript+=chunk;
+  process.stdout.write(chunk);
+}
 await mkdir(reportRoot,{recursive:true});
 await writeFile(path.join(reportRoot,'automated-tests.tap'),transcript);
 const read=name=>Number(transcript.match(new RegExp('# '+name+' (\\d+)'))?.[1]||0);

@@ -1,6 +1,7 @@
 # 保持文件字节原样：这是一个可直接运行的便携包，
 # 不做换行符转换，避免哈希校验与脚本解析被改动。
 * -text
+Start-Study-dev.cmd whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 
 *.exe binary
 *.png binary

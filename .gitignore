@@ -1,4 +1,4 @@
-# 随包 Node 运行时（约 88MB）。仓库不收录，运行请自备 Node.js 22.5+
+# 便携包自行携带 Node.js，源码构建使用系统 Node.js 24.14 或更新的 24.x
 runtime/node.exe
 
 # 本机运行状态：绝对路径 / PID / 端口，首次启动会自动重建
@@ -18,6 +18,7 @@ desktop.ini
 
 
 # 本地运行生成的 SQLite WAL、自动备份、题库镜像与本机加密密钥
+profile/data/mengyan.sqlite
 profile/data/mengyan.sqlite-shm
 profile/data/mengyan.sqlite-wal
 profile/data/backups/
@@ -30,4 +31,5 @@ profile/data/题库/
 # 前端源码依赖与构建产物
 node_modules/
 reports/
+/build/
 

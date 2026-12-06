@@ -1,6 +1,6 @@
 # 梦研学习规划 · 评委体验版
 
-把「计划、专注与每日记录」连起来的学习规划应用。本仓库是 **S08 RC6 · study-judge-20261206** 评委评审专版，随包携带一套完整演示数据，打开即用，不依赖任何外部大模型 API Key。
+把「计划、专注与每日记录」连起来的学习规划应用。评委体验版随包携带一套演示数据，打开即用，无需配置外部大模型 API Key。
 
 - 4 周学习档案（「小林 · 学习样例」）
 - 10 个专题、80 道题库 + 10 篇笔记
@@ -8,9 +8,7 @@
 
 ## 下载即用版
 
-不想装 Node.js 的话，直接下载完整便携包：
-
-**[梦研-评委体验版 v1.0.0](https://github.com/TheHerta42/mengyan-study-planner/releases/tag/v1.0.0)** · `mengyan-study-judge-v1.0.0.zip`（约 35 MB，内置 Node 运行时）
+下载 [Windows x64 便携包](https://github.com/TheHerta42/mengyan-study-planner/releases/latest)，选择 `mengyan-study-judge-<版本>.zip`。
 
 解压后双击 `Start-Study.cmd` 即可，无需联网、无需 API Key。
 
@@ -19,38 +17,15 @@
 - [产品说明计划书](docs/梦研学习规划-产品说明计划书.md)
 - [项目阐述](docs/梦研学习规划-项目阐述.md)
 
-## 快速开始
+## 从仓库启动
 
-需要 **Node.js 22.5 或更高版本**（推荐 24 LTS）——应用使用内置的 `node:sqlite`，低版本无法启动。
+安装 **Node.js 24.14.0 或更新的 24.x**，然后双击 `Start-Study-dev.cmd`。脚本会在首次运行时复制演示数据、选择空闲端口并打开浏览器。关闭控制台窗口会停止服务。
 
-1. 安装 Node.js：<https://nodejs.org/zh-cn/download>
-2. 双击根目录 **`Start-Study-dev.cmd`**，会自动挑选空闲端口并打开浏览器。
-
-或者手动启动：
-
-```bash
-node desktop/service.mjs --port 4339 --data-dir ./profile/data
-# 然后访问 http://127.0.0.1:4339/pc/
-```
-
-关闭控制台窗口即停止服务。
-
-## 关于 `runtime/node.exe`
-
-原版便携包内含一份 88MB 的随包 Node 运行时（`runtime/node.exe`），由 `Start-Study.cmd` + `desktop/RuntimeGuard.exe` 校验哈希后启动。该二进制体积过大，**未纳入本仓库**（已在 `.gitignore` 中排除）。
-
-因此：
-
-| 入口 | 是否可用 | 说明 |
-| --- | --- | --- |
-| `Start-Study.cmd` | ✗ | 依赖随包运行时，缺 `runtime/node.exe` 会报 `RUNTIME_MANIFEST` |
-| `Start-Study-dev.cmd` | ✓ | 使用系统 Node.js，开箱可跑 |
-
-如需恢复「解压双击即用」的完整便携包，把对应版本的 `node.exe` 放回 `runtime/node.exe` 即可，`package-manifest.json` 中的 SHA-256 校验会重新通过。
+便携包使用随附的 `runtime/node.exe` 和 `Start-Study.cmd`。仓库检出后可以使用下方命令打包。
 
 ## 核心体验动线
 
-页面顶部内置一键直达导览条。
+点击页面顶部的「评委导览」可打开 8 个体验入口。首页「学习数据总览」展示近 7 天学习时长、完成任务与趋势，也可以直接点「今日打卡」。
 
 1. **① 主页总览 / ② 我的一天** —— 主页（星空横幅内置「我的知乎」按钮、学习数据总览、本周概览、学习约定、月日程与未来日程、以及底部三栏「我的知乎联动」「成长足迹」「我的收藏」）与「我的一天」（今日打卡、今日任务、当天日程、今日心情）清晰分离；「我的知乎联动」展示官方 `zhihu_search` 检索状态、不索取密码/Cookie 与 OAuth 声明，并支持一键「直接去练习 →」；「学习聊天」置顶左侧栏与顶栏随时可开。
 2. **③ 4 周学情报告** —— 完整展示周内全部 7 天「每日完成与心情」；「报告归档」支持关键词高亮搜索与按日/周/月/单题筛选，点击卡片打开可视化复盘报告页。
@@ -64,7 +39,7 @@ node desktop/service.mjs --port 4339 --data-dir ./profile/data
 
 ```
 Start-Study.cmd            便携版入口（需 runtime/node.exe）
-Start-Study-dev.cmd        源码运行入口（需系统 Node.js 22.5+）
+Start-Study-dev.cmd        仓库启动入口（需系统 Node.js 24.14.0 或更新的 24.x）
 edition.json               版本与构建标识
 package-manifest.json      文件清单、运行时哈希、第三方许可索引
 desktop/
@@ -78,7 +53,8 @@ server/                    后端（原生 ESM，零依赖）
   study-reviews.mjs        学情复盘报告
   study-bank*.mjs          题库
   ai-credentials.mjs       DPAPI 密钥存储
-src/                       前端源码（React JSX）
+src/                       前端源码
+  judge/                   评委版构建入口、导览和学习概览逻辑
   App.jsx                  应用骨架与路由
   components/              通用组件（主页、月日程、任务表单等）
   StudyWeekPlan.jsx        每周计划
@@ -89,11 +65,11 @@ src/                       前端源码（React JSX）
   StudyChat.jsx            学习聊天
   companion*.jsx           陪伴与外观
 public/                    静态资源（图标、横幅原图）
-tools/                     构建脚本（Vite 配置驱动、版本别名）
-index.html                 Vite 入口
-vite.config.mjs            构建配置
-dist/pc/                   已构建前端产物（随包运行的就是它）
-profile/data/              演示数据：mengyan.sqlite + 题库文件 + 备份
+vendor/judge/              评委界面沿用的渲染器和基础样式
+tools/                     构建和打包脚本
+dist/pc/                   评委版预构建前端
+fixtures/judge/            只读演示数据库模板
+profile/data/              程序运行生成的可写数据目录
 third-party/               第三方许可
 ```
 
@@ -103,19 +79,23 @@ third-party/               第三方许可
 - 前端：React + Vite，源码在 `src/`，构建产物在 `dist/pc/`
 - 数据：单文件 SQLite，随包存放于 `profile/data`
 
-## 从源码构建前端
+## 构建和打包评委版
 
 ```bash
-npm install          # 仅构建前端需要，运行应用不需要
-npm run build        # 输出到 dist/pc
+npm ci
+npm test
+npm run build
+npm run build:study -- --run-id judge-1-0-1
 ```
 
-构建脚本位于 `tools/`，通过 `tools/editions.mjs` 区分「个人日常版」与「学习版」的模块别名。仓库中的 `dist/pc` 是已构建好的产物，直接运行无需重新构建。
+`npm run build` 将前端输出到 `build/study-web/pc`，`Start-Study-dev.cmd` 优先使用这份构建。Windows x64 上，`npm run build:study` 使用当前 Node 生成 `build/packages/<run-id>/study`，也可通过 `--runtime <node.exe 路径>` 指定运行时。便携目录包含启动器、第三方许可和演示数据，双击其中的 `Start-Study.cmd` 即可体验。
+
+评委版入口位于 `src/judge`。导览、近 7 天统计与打卡逻辑在这里维护，旧版评委界面的其余部分使用 `vendor/judge` 中随仓库保存的渲染器。`src/components` 中的通用 React 源码仍可单独维护。
 
 
 ## 数据与备份
 
-- 演示数据即仓库内的 `profile/data`，首次运行无需导入。
+- 首次从仓库启动时，将 `fixtures/judge/mengyan.sqlite` 复制到 `profile/data`。便携包已包含一份演示库。
 - 根目录 `梦研完整备份-2026-12-04.json` 是初始状态的完整快照，可随时用于恢复演示现场。
 - 运行期间的 SQLite WAL 日志、自动备份及题库本地镜像会在首次启动后自动生成于 `profile/data/`（已在 `.gitignore` 中排除，保持仓库干净）。
 

@@ -1,6 +1,8 @@
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createInterface} from 'node:readline';
+import {randomUUID} from 'node:crypto';
+import {copyFile,rename,rm,stat} from 'node:fs/promises';
 import {createApp} from '../server/main.mjs';
 import {serviceIdentity} from '../server/edition.mjs';
 import {acquireProfileWriter} from '../server/profile-writer.mjs';
@@ -17,6 +19,16 @@ if((releaseId||profileId)&& (identity.edition!=='full'||!instanceId||!(/^[A-Za-z
 const studySourceProvider=process.env.NODE_ENV==='test'?globalThis[Symbol.for('mengyan.study.test.source')]:undefined;
 let writer,app;
 let stopping=false;
+async function initializeStudyDatabase(seed,directory){
+  const database=path.join(directory,'mengyan.sqlite');
+  try{await stat(database);return;}
+  catch(error){if(error.code!=='ENOENT')throw error;}
+  const staged=path.join(directory,`mengyan-seed-${randomUUID()}.tmp`);
+  try{
+    await copyFile(seed,staged);
+    await rename(staged,database);
+  }finally{await rm(staged,{force:true});}
+}
 const stop=async(code=0)=>{
   if(stopping)return;
   stopping=true;
@@ -26,8 +38,10 @@ const stop=async(code=0)=>{
 };
 try{
   writer=acquireProfileWriter(arg('data-dir',path.join(root,'data')));
+  const seed=arg('seed-db');
+  if(seed&&identity.edition==='study')await initializeStudyDatabase(seed,writer.directory);
   app=createApp({
-    ...identity,instanceId,dataDir:writer.directory,staticDir:path.join(root,'dist'),
+    ...identity,instanceId,dataDir:writer.directory,staticDir:arg('static-dir',path.join(root,'dist')),
     ...(releaseId?{launchIdentity:{releaseId,profileId}}:{}),
     studySourceProvider,
     requestShutdown:identity.edition==='study'&&instanceId?()=>console.log('MENGYAN_SHUTDOWN '+instanceId):undefined,

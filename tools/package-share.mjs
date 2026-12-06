@@ -53,7 +53,12 @@ const files=await scan(target),relative=files.map(f=>path.relative(target,f).rep
 const expected=[...new Set(Object.keys(reference.hashes).filter(f=>!excluded.has(f)).concat(['开始使用.txt','third-party/lucide-react-LICENSE.txt']))].sort();
 assert.deepEqual([...relative].sort(),expected);
 assert.ok(!relative.some(f=>/(^|\/)(data|WebView2|attachments|backups|logs|test-instance|tests|reports|certs|node_modules)(\/|$)|\.(sqlite(?:-wal|-shm)?|db|log|pem|key|pfx|env)$/i.test(f)||/验收|(?:^|\/)\.env|ai-config/i.test(f)));
-for(const file of files.filter(f=>/\.(mjs|js|css|html|json|config|txt)$/i.test(f))){const value=await readFile(file,'utf8');assert.ok(!/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bsk-(?:proj-)?[A-Za-z0-9_-]{30,}|C:\\\\Users\\\\MR|C:\\Users\\MR|C:\/Users\/MR/.test(value),'Private material in '+path.basename(file));}
+const privateKeyOrToken = /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bsk-(?:proj-)?[A-Za-z0-9_-]{30,}/;
+const windowsUserPath = /\b[A-Z]:[\\/]+Users[\\/]+[^\\/\r\n"'<>|?*]+(?=[\\/"'<>|?*\r\n]|$)/i;
+for(const file of files.filter(f=>/\.(mjs|js|css|html|json|config|txt)$/i.test(f))){
+  const value=await readFile(file,'utf8');
+  assert.ok(!privateKeyOrToken.test(value)&&!windowsUserPath.test(value),'Private material in '+path.basename(file));
+}
 checks.push('Exact file allowlist; no personal records, profiles, attachments, backups, logs, credentials or test files');
 const testData=await mkdtemp(path.resolve('reports/'+targetTag+'-empty-'));
 const child=spawn(path.join(target,'runtime/node.exe'),[path.join(target,'desktop/service.mjs'),'--data-dir',testData,'--port','0'],{cwd:target,windowsHide:true,stdio:['pipe','pipe','pipe']});

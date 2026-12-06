@@ -4,12 +4,18 @@ setlocal
 cd /d "%~dp0"
 title 梦研学习规划 · 源码运行
 
-where node >nul 2>nul
+where node.exe >nul 2>nul
 if errorlevel 1 goto nonode
 
-for /f "tokens=1 delims=." %%v in ('node -p "process.versions.node"') do set NODE_MAJOR=%%v
-if %NODE_MAJOR% LSS 22 goto oldnode
+node.exe -e "const [major,minor]=process.versions.node.split('.').map(Number);process.exit(major===24&&minor>=14?0:1)"
+if errorlevel 1 goto unsupportednode
 
+set "STATIC_DIR=%CD%\build\study-web"
+if exist "%STATIC_DIR%\pc\index.html" goto frontendready
+set "STATIC_DIR=%CD%\dist"
+if not exist "%STATIC_DIR%\pc\index.html" goto nobuild
+
+:frontendready
 set PORT=4339
 :probe
 netstat -ano | findstr /C:"127.0.0.1:%PORT%" | findstr /C:"LISTENING" >nul
@@ -26,22 +32,32 @@ echo   数据 %CD%\profile\data
 echo   关闭本窗口即停止服务。
 echo.
 start "" cmd /c "timeout /t 2 >nul & rundll32 url.dll,FileProtocolHandler http://127.0.0.1:%PORT%/pc/"
-node "desktop\service.mjs" --port %PORT% --data-dir "%CD%\profile\data" --instance-id dev-%RANDOM%%RANDOM%
-goto end
+node.exe "desktop\service.mjs" --port %PORT% --data-dir "%CD%\profile\data" --seed-db "%CD%\fixtures\judge\mengyan.sqlite" --static-dir "%STATIC_DIR%" --instance-id dev-%RANDOM%%RANDOM%
+exit /b %errorlevel%
 
 :nonode
 echo.
 echo   没有找到 Node.js。
-echo   本仓库不含随包运行时，请先安装 Node.js 22.5 或更高版本：
+echo   请先安装 Node.js 24.14.0 或更新的 24.x 版本：
 echo   https://nodejs.org/zh-cn/download
 echo.
 pause
 exit /b 1
 
-:oldnode
+:unsupportednode
 echo.
-echo   当前 Node.js 版本过低（需要 22.5+，推荐 24 LTS）。
-echo   请升级后重试：https://nodejs.org/zh-cn/download
+echo   需要 Node.js 24.14.0 或更新的 24.x 版本。
+echo   下载地址：https://nodejs.org/zh-cn/download
+echo.
+pause
+exit /b 1
+
+:nobuild
+echo.
+echo   没有找到评委版前端页面。请在仓库目录执行：
+echo     npm ci
+echo     npm run build
+echo   构建完成后重新启动。
 echo.
 pause
 exit /b 1
@@ -52,6 +68,3 @@ echo   4339-4359 端口都被占用，请关闭其它实例后重试。
 echo.
 pause
 exit /b 1
-
-:end
-endlocal
