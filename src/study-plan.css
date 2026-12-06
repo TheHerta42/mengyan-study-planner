@@ -1,0 +1,106 @@
+.study-week-plan {container-type:inline-size; margin-bottom:1.25rem}
+.week-workspace {
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  grid-template-rows:auto 1fr;
+  grid-template-areas:"agenda editor" "secondary editor";
+  gap:.85rem 1.1rem;
+  align-items:start;
+}
+.week-overview {grid-area:agenda; min-width:0}
+.week-editor {grid-area:editor; min-width:0}
+.week-secondary {grid-area:secondary; min-width:0}
+.study-week-plan .card {margin:0; padding:clamp(.9rem,1.6cqi,1.35rem)}
+.study-week-plan .card-heading {margin:0 0 1rem; flex-wrap:wrap; align-items:center; gap:.55rem}
+.study-week-plan .card-heading h2 {margin:0}
+.week-agenda-card .date-controls {display:flex; align-items:center; gap:.3rem; flex-wrap:wrap}
+.week-agenda-card .date-controls strong {font-size:.82rem; font-variant-numeric:tabular-nums; white-space:nowrap}
+.week-agenda-card .date-controls button {min-height:2.15rem; min-width:2.15rem; padding:.22rem .4rem}
+.week-empty {margin:.25rem 0 0; padding:.85rem 1rem; border-inline-start:3px solid var(--accent); background:var(--surface-2); color:var(--muted); line-height:1.65; font-size:.9rem}
+.study-week-plan fieldset {border:0; padding:0; margin:0; min-width:0}
+.study-week-plan legend, .study-week-plan h3 {font-size:1rem; font-weight:650; margin:0 0 .6rem}
+.study-week-plan .form-actions {flex-wrap:wrap; justify-content:flex-start; gap:.45rem; margin:.85rem 0 0; padding-top:.7rem}
+.study-week-plan .form-actions .button {min-height:2.3rem; padding:.46rem .75rem}
+.study-week-plan .form-actions .button:not(.secondary) {margin-inline-start:auto}
+.week-editor .field {min-width:0; margin:0 0 .8rem}
+.week-editor .field label {line-height:1.4}
+.week-editor .field textarea {display:block; width:100%; min-width:0; min-height:3rem; resize:vertical; line-height:1.45; overflow-wrap:anywhere}
+.plan-slot {display:flex; align-items:flex-end; flex-wrap:wrap; gap:.45rem .55rem; margin-bottom:.75rem}
+.plan-slot .field, .plan-task-edit .field {min-width:0; margin:0}
+.week-editor .plan-slot .field:has(input[type=date]) {inline-size:9.4rem; max-inline-size:100%}
+.week-editor .plan-slot .field:has(input[type=time]) {inline-size:7rem; max-inline-size:100%}
+.week-editor .plan-slot .field:has(input[type=number]) {inline-size:5rem; max-inline-size:100%}
+.study-week-plan .week-editor .plan-slot .field input {inline-size:100%}
+.plan-slot .field input, .plan-task-edit .field input {box-sizing:border-box; min-width:0; max-width:100%; min-height:2.45rem; padding:.4rem .6rem}
+.plan-slot input[type=date] {width:9.4rem}
+.plan-slot input[type=time] {width:7rem}
+.plan-slot input[type=number], .plan-task-edit input[type=number] {width:5rem}
+.week-remove-slot {align-self:end; border:0; background:transparent; color:var(--muted); font-size:1.18rem; line-height:1; width:2rem; min-height:2.45rem; padding:0; border-radius:.5rem}
+.week-remove-slot:hover:not(:disabled) {background:var(--surface-2); color:var(--ink)}
+.week-preview-title {line-height:1.5; overflow-wrap:anywhere}
+.week-editor section[tabindex] {scroll-margin-top:5rem}
+.plan-task-edit {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.35rem .55rem; align-items:end; border-block-start:1px solid var(--border); padding:.65rem 0}
+.plan-task-edit small {color:var(--muted); grid-column:1/-1; font-variant-numeric:tabular-nums}
+.plan-task-edit .task-title-field {grid-row:span 2}
+.plan-task-edit .text-button {width:max-content; padding:0; min-height:1.75rem}
+.study-week-plan blockquote {border-inline-start:3px solid var(--border); margin:.4rem 0; padding:.3rem .75rem; white-space:pre-wrap; overflow-wrap:anywhere}
+.plan-heading {display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; flex-wrap:wrap}
+.plan-heading span, .plan-task-list small {color:var(--muted); font-size:.8rem}
+.week-agenda-day + .week-agenda-day {margin-top:.8rem}
+.week-agenda-day h3 {border-block-end:1px solid var(--border); padding-bottom:.35rem; margin:0; font-size:.82rem}
+.week-agenda-day h3 span {color:var(--muted); margin-left:.25rem; font-weight:500}
+.plan-task-list {margin:0; padding:0; list-style:none}
+.plan-task-list li {display:grid; grid-template-columns:max-content minmax(0,1fr) max-content; gap:.55rem; align-items:baseline; padding:.55rem 0}
+.plan-task-list li + li {border-block-start:1px dashed var(--border)}
+.plan-task-list li>time {font-variant-numeric:tabular-nums; color:var(--muted); font-size:.85rem}
+.plan-task-list strong {font-size:.94rem; line-height:1.5; font-weight:550; overflow-wrap:anywhere}
+.plan-task-list small {display:block; margin-top:.15rem}
+.week-practice-link, .week-plan-actions a {color:var(--accent); text-decoration:underline; text-underline-offset:.2em; font-size:.85rem}
+.week-practice-link {padding:.28rem .15rem; white-space:nowrap}
+.confirmed-study-plan {border-block-start:1px solid var(--border); padding:.75rem 0 0; margin-top:.5rem; scroll-margin-top:5rem; overflow-wrap:anywhere}
+.confirmed-study-plan .plan-heading h3 {margin:0; font-size:.89rem; line-height:1.5; font-weight:600}
+.week-plan-evidence {margin:.5rem 0; font-size:.88rem}
+.week-plan-actions {display:flex; align-items:center; flex-wrap:wrap; gap:.3rem .9rem; margin-top:.25rem}
+.week-plan-actions .text-button {padding:.25rem 0; font-size:.85rem}
+.week-secondary > .study-timing, .week-secondary > .week-extras {background:var(--surface); border:1px solid var(--border); border-radius:.8rem; margin:0 0 .5rem; padding:.65rem 1rem; font-size:.87rem}
+.week-secondary summary, .week-plan-evidence summary {cursor:pointer; color:var(--ink); padding:.12rem 0}
+.week-secondary .gentle-week-layout {grid-template-columns:minmax(0,1fr); margin-top:.75rem; gap:.8rem}
+.week-secondary .weekly-goal-card {min-height:0}
+.study-week-plan .week-secondary .study-timing input[type=date] {width:9.4rem}
+.study-week-plan .week-secondary .study-timing input[type=time] {width:7rem}
+@container (max-width:54rem) {
+  .week-workspace {grid-template-columns:minmax(0,1fr); grid-template-areas:"agenda" "editor" "secondary"; grid-template-rows:auto auto auto}
+}
+@container (max-width:30rem) {
+  .week-agenda-card .card-heading {align-items:flex-start}
+  .plan-slot {gap:.4rem}
+  .plan-slot .field input {padding:.35rem}
+  .plan-task-list li {gap:.4rem}
+  .study-week-plan .form-actions .button:not(.secondary) {margin-inline-start:0}
+}
+@container (max-width:24rem) {
+  .week-editor .plan-slot {display:grid; grid-template-columns:minmax(0,max-content) minmax(0,1fr); align-items:end}
+  .week-editor .plan-slot .week-remove-slot {justify-self:start}
+  .week-agenda-card .card-heading {flex-direction:column}
+}
+
+
+.study-memory,.study-timing {margin:14px 0;padding:14px 0;border-top:1px solid var(--border);min-width:0}
+.study-memory .plan-heading {margin-bottom:8px}
+.study-memory h4,.study-memory h5 {margin:14px 0 6px;font-size:1rem}
+.study-memory .card-links,.study-timing .card-links {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.study-memory .field,.study-timing .field {min-width:0}
+.study-memory select,.study-memory input,.study-memory textarea,.study-timing input,.study-timing select {width:100%;min-width:0;max-width:100%}
+.memory-question {display:flex;align-items:end;gap:10px;margin:14px 0}
+.memory-question .field {margin:0;flex:1}
+.memory-entry,.memory-original,.memory-confirm,.study-timing details[open]>form {padding:14px;border:1px solid var(--border);border-radius:10px;margin:12px 0}
+.memory-original p,.memory-original blockquote,.memory-records blockquote {white-space:pre-wrap;overflow-wrap:anywhere}
+.memory-original code,.study-memory details {overflow-wrap:anywhere}
+.memory-records,.memory-timing-list {padding-left:1.2rem}
+.memory-records>li,.memory-timing-list>li {margin:8px 0}
+.memory-timing-list>li {display:flex;align-items:center;gap:10px}
+.memory-timing-list>li>div {flex:1;min-width:0;overflow-wrap:anywhere}
+.memory-timing-list small {display:block;color:var(--muted)}
+.study-timing summary,.study-memory summary {cursor:pointer}
+.study-memory .study-stage-result>button {margin-top:10px}
+@media(max-width:650px){.memory-actions .button {flex:1 1 45%}.memory-original,.memory-entry {padding:10px}.memory-timing-list {padding:0}.memory-timing-list>li {flex-wrap:wrap}}

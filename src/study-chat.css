@@ -1,0 +1,23 @@
+.study-model-settings {
+  margin-bottom: 12px;
+}
+
+.study-model-settings > .card {
+  margin-top: 10px;
+}
+
+.chat-composer > .study-chat-scope {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: start;
+  margin: 0 0 10px;
+}
+
+.study-chat-scope .field {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.study-chat-scope :is(input, select) {
+  width: 100%;
+}

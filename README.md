@@ -78,7 +78,21 @@ server/                    后端（原生 ESM，零依赖）
   study-reviews.mjs        学情复盘报告
   study-bank*.mjs          题库
   ai-credentials.mjs       DPAPI 密钥存储
-dist/pc/                   已构建前端（React）
+src/                       前端源码（React JSX）
+  App.jsx                  应用骨架与路由
+  components/              通用组件（主页、月日程、任务表单等）
+  StudyWeekPlan.jsx        每周计划
+  StudyBank.jsx            题库与方法笔记
+  StudyPractice.jsx        练习与作答
+  StudyReviewArchive.jsx   学情报告归档
+  StudyTiming.jsx          专注时光
+  StudyChat.jsx            学习聊天
+  companion*.jsx           陪伴与外观
+public/                    静态资源（图标、横幅原图）
+tools/                     构建脚本（Vite 配置驱动、版本别名）
+index.html                 Vite 入口
+vite.config.mjs            构建配置
+dist/pc/                   已构建前端产物（随包运行的就是它）
 profile/data/              演示数据：mengyan.sqlite + 题库文件 + 备份
 third-party/               第三方许可
 ```
@@ -86,8 +100,18 @@ third-party/               第三方许可
 ## 技术栈
 
 - 后端：Node.js 原生 ESM，无 `node_modules`、无第三方依赖，HTTP + `node:sqlite`
-- 前端：React（已构建产物位于 `dist/pc`）
+- 前端：React + Vite，源码在 `src/`，构建产物在 `dist/pc/`
 - 数据：单文件 SQLite，随包存放于 `profile/data`
+
+## 从源码构建前端
+
+```bash
+npm install          # 仅构建前端需要，运行应用不需要
+npm run build        # 输出到 dist/pc
+```
+
+构建脚本位于 `tools/`，通过 `tools/editions.mjs` 区分「个人日常版」与「学习版」的模块别名。仓库中的 `dist/pc` 是已构建好的产物，直接运行无需重新构建。
+
 
 ## 数据与备份
 

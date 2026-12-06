@@ -26,3 +26,8 @@ profile/data/题库/
 
 # 编辑器与 AI 助手工作缓存
 .workbuddy-ai/
+
+# 前端源码依赖与构建产物
+node_modules/
+reports/
+

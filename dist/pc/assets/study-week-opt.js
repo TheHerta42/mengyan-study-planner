@@ -30,8 +30,19 @@ ${i.trim()}`;function pt(s,i){if(!s)throw Object.assign(new Error(i),{code:"STUD
       ]})
     ]
   });
-}function Db({state:s,today:i,timezone:o,user:u,now:d,todayStats:m,allStats:h,currentPhase:f,daysToExam:p,checked:x,busy:N,act:k,store:g,go:C,setDialog:O,startTimer:I,taskRows:S,quote:z,selectedDate:V,setSelectedDate:A,remove:E,snap:snapObj}){
-  const sessions=Ne(s,"sessions");
+}
+
+function JudgeCheckinButton({today,checked,busy,act,store}){
+  return a.jsx("button",{
+    type:"button",
+    className:"button judge-checkin-button"+(checked?" secondary":""),
+    disabled:busy||checked,
+    onClick:()=>act(()=>store.command("checkins","create",{localDate:today},today),"今天也留下了坚持的足迹。"),
+    children:checked?"✓ 今天已打卡":"✧ 今日打卡"
+  });
+}
+
+function Db({state:s,today:i,timezone:o,user:u,now:d,allStats:h,currentPhase:f,daysToExam:p,checked:x,busy:N,act:k,store:g,go:C,setDialog:O,startTimer:I,quote:z,selectedDate:V,setSelectedDate:A,remove:E,snap:snapObj}){
   const allWeekGoals=Ne(s,"weekGoals");
   const curWeekStart=Zt(i);
   const activeWeekStart=w.useMemo(()=>{
@@ -42,17 +53,10 @@ ${i.trim()}`;function pt(s,i){if(!s)throw Object.assign(new Error(i),{code:"STUD
   const G=allWeekGoals.filter(ae=>ae.weekStartDate===activeWeekStart);
   const ue=G.filter(ae=>ae.completed).length;
 
-  const anchorEnd=w.useMemo(()=>{
-    const D0=Array.from({length:7},(ae,T)=>He(i,T-6));
-    const n0Check=Aa(s,{start:D0[0],end:i,timezone:o});
-    if((n0Check.actualMinutes||0)>0)return i;
-    const ld=sessions.map(ae=>ae.localDate).filter(Boolean).sort().at(-1);
-    return ld||i;
-  },[s,sessions,i,o]);
-  const D=Array.from({length:7},(ae,T)=>He(anchorEnd,T-6));
-  const ne=Aa(s,{start:D[0],end:anchorEnd,timezone:o});
-  const H=Math.max(60,...ne.byDate.map(ae=>ae.minutes));
-  const le=new Set(Ne(s,"checkins").map(ae=>ae.localDate));
+  const recentStart=He(i,-6);
+  const recentStats=w.useMemo(()=>Aa(s,{start:recentStart,end:i,timezone:o,today:i}),[s,recentStart,i,o]);
+  const peakMinutes=Math.max(60,...recentStats.byDate.map(day=>day.minutes));
+  const checkinDates=new Set(Ne(s,"checkins").map(checkin=>checkin.localDate));
 
   const te=Number(new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hour12:!1,timeZone:o}).format(d));
   const W=te<6?"夜深了，记得好好休息哦~":te<12?"上午好，今天也要元气满满哦~":te<18?"下午好，继续保持这份节奏！":"晚上好，夜幕下的学习也很有氛围呢~";
@@ -88,33 +92,36 @@ ${i.trim()}`;function pt(s,i){if(!s)throw Object.assign(new Error(i),{code:"STUD
     a.jsxs("div",{className:"judge-home-row-2",children:[
       a.jsxs(Se,{
         title:a.jsxs(a.Fragment,{children:[a.jsx(Lp,{size:19}),"学习数据总览"]}),
-        subtitle:"累计投入与近 7 天学习走势",
+        subtitle:"近 7 天 · "+recentStart.slice(5)+" 至 "+i.slice(5),
         action:a.jsxs("button",{className:"text-button",onClick:()=>C("reports"),children:["完整报告 ",a.jsx(ol,{size:14})]}),
         className:"original-data-card judge-home-data-card",
         children:[
           a.jsx("div",{className:"original-stat-grid",children:[
-            [Cv,h.streak||0,"天","连续打卡","coral"],
-            [wv,Number((h.actualMinutes/60).toFixed(1)),"小时","总学习时长","violet"],
-            [gu,h.completedCount||0,"项","累计完成","mint"]
+            [Cv,recentStats.streak,"天","连续打卡","coral"],
+            [wv,Number((recentStats.actualMinutes/60).toFixed(1)),"小时","学习时长","violet"],
+            [gu,recentStats.completedCount,"项","完成任务","mint"]
           ].map(([ae,T,j,b,U])=>a.jsxs("div",{className:"original-stat "+U,children:[
             a.jsx(ae,{size:20}),
             a.jsxs("strong",{children:[T,a.jsx("small",{children:j})]}),
             a.jsx("span",{children:b})
           ]},b))}),
-          a.jsx("h3",{children:"最近打卡（"+D[0].slice(5)+" ~ "+D[6].slice(5)+"）"}),
-          a.jsx("div",{className:"original-checkins",children:D.map(ae=>a.jsxs("span",{className:le.has(ae)?"is-checked":"",children:[
-            a.jsx("small",{children:new Intl.DateTimeFormat("zh-CN",{weekday:"narrow",timeZone:"UTC"}).format(new Date(ae+"T12:00:00Z"))}),
-            a.jsx("b",{children:le.has(ae)?"✓":ae.slice(-2)})
-          ]},ae))}),
+          a.jsxs("div",{className:"judge-home-checkin-row",children:[
+            a.jsx("h3",{children:"最近打卡"}),
+            a.jsx(JudgeCheckinButton,{today:i,checked:x,busy:N,act:k,store:g})
+          ]}),
+          a.jsx("div",{className:"original-checkins",children:recentStats.byDate.map(({date})=>{
+            const isChecked=checkinDates.has(date);
+            return a.jsxs("span",{className:isChecked?"is-checked":"",children:[
+              a.jsx("small",{children:new Intl.DateTimeFormat("zh-CN",{weekday:"narrow",timeZone:"UTC"}).format(new Date(date+"T12:00:00Z"))}),
+              a.jsx("b",{children:isChecked?"✓":date.slice(-2)})
+            ]},date);
+          })}),
           a.jsxs("div",{className:"original-chart-title",children:[a.jsx("h3",{children:"近 7 天学习趋势"}),a.jsx("span",{children:"小时"})]}),
-          a.jsx("div",{className:"original-study-chart",children:D.map(ae=>{
-            const T=ne.byDate.find(j=>j.date===ae)?.minutes||0;
-            return a.jsxs("div",{children:[
-              a.jsx("span",{children:T?Number((T/60).toFixed(1)):""}),
-              a.jsx("i",{style:{height:Math.max(3,T/H*72)+"px"}}),
-              a.jsx("small",{children:ae.slice(5).replace("-","/")})
-            ]},ae);
-          })})
+          a.jsx("div",{className:"original-study-chart",children:recentStats.byDate.map(({date,minutes})=>a.jsxs("div",{children:[
+            a.jsx("span",{children:minutes?Number((minutes/60).toFixed(1)):""}),
+            a.jsx("i",{style:{height:Math.max(3,minutes/peakMinutes*72)+"px"}}),
+            a.jsx("small",{children:date.slice(5).replace("-","/")})
+          ]},date))})
         ]
       }),
 
@@ -222,7 +229,7 @@ function JudgeTodayView({state:s,today:i,timezone:o,user:u,todayStats:m,checked:
       ]}),
       a.jsxs("div",{className:"judge-btn-group",children:[
         a.jsx("button",{type:"button",className:"button secondary",onClick:()=>I(null),children:"▷ 开始专注"}),
-        a.jsx("button",{type:"button",className:"button judge-today-checkin-btn "+(x?"secondary":""),disabled:N||x,onClick:()=>k(()=>g.command("checkins","create",{localDate:i},i),"今天也留下了坚持的足迹。"),children:x?"✓ 今天已打卡":"✧ 今日打卡"})
+        a.jsx(JudgeCheckinButton,{today:i,checked:x,busy:N,act:k,store:g})
       ]})
     ]}),
 

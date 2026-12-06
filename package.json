@@ -1,0 +1,32 @@
+{
+  "name": "mengyan",
+  "version": "0.3.3",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#mengyan-companion-ui": "./src/Companion.jsx",
+    "#mengyan-context-reporter": "./src/companion-context.js"
+  },
+  "engines": {
+    "node": ">=24.14.0 <25"
+  },
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "server": "node server/main.mjs",
+    "build": "node tools/build.mjs",
+    "build:study": ".\\runtime\\node.exe tools/build.mjs --edition study --output-root ../../构建",
+    "test": "node tools/run-tests.mjs",
+    "build:desktop": "node tools/build.mjs && node tools/package-desktop.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "lucide-react": "0.562.0"
+  },
+  "devDependencies": {
+    "vite": "7.2.4",
+    "@vitejs/plugin-react": "5.1.1",
+    "@playwright/test": "1.60.0",
+    "fake-indexeddb": "6.2.6"
+  }
+}

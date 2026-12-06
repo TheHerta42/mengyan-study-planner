@@ -595,6 +595,9 @@ mark.judge-hl {
 .judge-home-col-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .judge-home-col-stack > .judge-timing-card { flex: 1 1 auto; }
 .judge-home-data-card { display: flex; flex-direction: column; justify-content: space-between; }
+.judge-home-checkin-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 10px; }
+.judge-home-data-card .judge-home-checkin-row h3 { margin: 0; }
+.judge-checkin-button { min-width: 132px; font-weight: 650; }
 .judge-home-selected-strip {
   display: flex;
   align-items: center;
@@ -624,7 +627,6 @@ mark.judge-hl {
 .judge-today-hero-left { display: flex; flex-direction: column; gap: 6px; }
 .judge-today-nav { margin: 0; }
 .judge-today-sub { margin: 0; font-size: .86rem; }
-.judge-today-checkin-btn { min-width: 132px; font-weight: 650; }
 .judge-today-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);

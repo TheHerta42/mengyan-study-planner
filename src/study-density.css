@@ -1,0 +1,126 @@
+/* Keep short values legible at the user's selected text size. */
+[data-build="study"] .app {
+  --date-width: 9.5rem;
+  --time-width: 7.5rem;
+  --number-width: 5.5rem;
+}
+[data-build="study"] :is(.field, .focus-custom, .review-timer, .toolbar) input:is([type="date"], [type="month"]) {
+  inline-size: min(100%, var(--date-width));
+}
+[data-build="study"] .field input[type="time"] {
+  inline-size: min(100%, var(--time-width));
+}
+[data-build="study"] :is(.field, .focus-custom, .review-timer) input[type="number"] {
+  inline-size: min(100%, var(--number-width));
+}
+[data-build="study"] .field input[type="color"] {
+  inline-size: 3.5rem;
+}
+[data-build="study"] .field input:is([type="date"], [type="month"], [type="time"], [type="number"]) {
+  align-self: start;
+  min-inline-size: 0;
+  min-block-size: 2.375rem;
+  padding: .35rem .6rem;
+  font-variant-numeric: tabular-nums;
+}
+[data-build="study"] .form-grid.short-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 1rem;
+}
+[data-build="study"] :is(.settings-grid, .modal) .field {
+  margin-block-end: .8rem;
+  gap: .35rem;
+  min-width: 0;
+}
+[data-build="study"] .task-basics {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, var(--date-width));
+  align-items: start;
+  gap: 0 1rem;
+}
+@media (max-width: 540px) {
+  [data-build="study"] .task-basics { grid-template-columns: minmax(0, 1fr); }
+}
+[data-build="study"] .settings-grid {
+  align-items: start;
+  gap: 1rem;
+}
+[data-build="study"] .settings-grid .card {
+  padding: clamp(1rem, 1.5vw, 1.375rem);
+}
+[data-build="study"] .settings-grid .field > .select-root {
+  width: min(100%, 16rem);
+}
+[data-build="study"] .settings-grid .field > input:not([type]) {
+  width: min(100%, 24rem);
+}
+[data-build="study"] .content[data-page="settings"] {
+  max-width: 80rem;
+}
+[data-build="study"] .breadcrumb h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+[data-build="study"] .sidebar-footer {
+  margin: 0;
+  flex: 0 0 auto;
+  padding-block: .45rem;
+}
+[data-build="study"] .sidebar-footer > :is(.sidebar-theme, .sidebar-exit) {
+  min-height: 2.125rem;
+}
+[data-build="study"] .sidebar-footer > div {
+  margin: 0;
+}
+/* The chat shortcut shares header space with the other actions. */
+[data-build="study"] .top-actions .mascot {
+  position: static;
+  inset: auto;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: .2rem;
+  filter: none;
+  touch-action: manipulation;
+}
+[data-build="study"] .top-actions .mascot > :is(svg,img) {
+  display: block;
+  width: 2.1rem;
+  height: 2.1rem;
+  object-fit: contain;
+}
+[data-build="study"] .top-actions .mascot > span {
+  display: none;
+}
+@media (pointer: coarse) {
+  [data-build="study"] .field input:is([type="date"], [type="month"], [type="time"], [type="number"]),
+  [data-build="study"] .sidebar-footer > button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 760px) {
+  [data-build="study"] .sidebar { visibility: hidden; }
+  [data-build="study"] .sidebar.open { visibility: visible; z-index: 41; }
+  [data-build="study"] .menu-backdrop { z-index: 40; }
+}
+@media (max-width: 480px) {
+  [data-build="study"] .top-actions { gap: .35rem; }
+  [data-build="study"] .breadcrumb { min-width: 0; gap: .35rem; }
+  [data-build="study"] .breadcrumb h1 { white-space: nowrap; font-size: 1.1rem; }
+  /* Keep the connection status accessible while leaving room for the page title. */
+  [data-build="study"] .top-actions .connection {
+    flex: none;
+    inline-size: 1.65rem;
+    min-inline-size: 0;
+    padding: .5rem 0;
+    justify-content: center;
+    gap: 0;
+    font-size: 0;
+  }
+}

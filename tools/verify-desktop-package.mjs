@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {readdir,readFile,mkdtemp,writeFile} from 'node:fs/promises';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import path from 'node:path';
+import {createHash,randomUUID} from 'node:crypto';
+const root=process.cwd(),tag=process.argv[2],round=process.argv[3]||'1';if(!/^[a-z0-9-]+$/.test(tag||''))throw Error('Specify release folder tag');
+const target=path.join(root,'release',tag);const checks=[];
+const scan=async folder=>{let out=[];for(const entry of await readdir(folder,{withFileTypes:true})){const file=path.join(folder,entry.name);if(entry.isDirectory())out.push(...await scan(file));else out.push(file);}return out;};
+const files=await scan(target),relative=files.map(f=>path.relative(target,f).replaceAll('\\','/'));
+assert.ok(!relative.some(f=>/(^|\/)(data|WebView2|node_modules|tests|reports|tablet|certs)(\/|$)/.test(f)||/验收|\.cmd$|\.sqlite|\.pem$/.test(f)));checks.push('PC-only package, no user data or test harness');
+for(const file of ['梦研.exe','runtime/node.exe','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll'])assert.equal((await readFile(path.join(target,file))).subarray(0,2).toString(),'MZ');checks.push('native executable and runtime headers');
+const version=JSON.parse(await readFile(path.join(target,'version.json'),'utf8'));assert.equal(version.version,"0.3.3");assert.equal(version.includesUserData,false);
+assert.ok((await readFile(path.join(target,'梦研.exe'))).includes(Buffer.from('PerMonitorV2,PerMonitor')));assert.match(await readFile(path.join(target,'梦研.exe.config'),'utf8'),/DpiAwareness" value="PerMonitorV2/);checks.push('embedded per-monitor DPI manifest and .NET high-DPI configuration');
+for(const name of ['hero-bg-light.jpg','hero-bg-dark.jpg','avatar-default.png'])assert.deepEqual(await readFile(path.join(target,'dist/pc/original',name)),await readFile(path.resolve('../app/public',name)));checks.push('original full-resolution UI assets retained verbatim');
+const folder=await mkdtemp(path.join(root,'reports','desktop-package-data-'));
+const child=spawn(path.join(target,'runtime/node.exe'),[path.join(target,'desktop/service.mjs'),'--data-dir',folder,'--port','0'],{cwd:target,stdio:['pipe','pipe','pipe'],windowsHide:true});const exit=once(child,'exit');
+try{
+  const ready=await new Promise((resolve,reject)=>{let data='';child.stdout.on('data',chunk=>{data+=chunk;const line=data.split('\n').find(l=>l.startsWith('MENGYAN_READY '));if(line)resolve(JSON.parse(line.slice(14)));});child.on('exit',code=>reject(Error('Package service exited '+code)));child.on('error',reject);});
+  const url=ready.url;assert.equal(ready.version,"0.3.3");assert.match(url,/^http:\/\/127\.0\.0\.1:/);checks.push('bundled runtime starts private local service');
+  const html=await(await fetch(url+'/pc/')).text();const assets=[...html.matchAll(/(?:src|href)="(\/pc\/[^"#]+)"/g)].map(m=>m[1]);assert.ok(assets.length>=2);for(const asset of assets)assert.equal((await fetch(url+asset)).status,200);checks.push('PC page and referenced assets load');
+  const api=async(route,body,token)=>{const res=await fetch(url+'/api/v1/'+route,{method:'POST',headers:{Origin:url,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});assert.equal(res.status,200);return res.json();};
+  const auth=await api('pair/local',{}),command={opId:randomUUID(),deviceId:auth.deviceId,clientSeq:1,entityType:'tasks',entityId:'package-task',action:'create',baseRevision:0,changedFields:['title','scheduledDate','completed'],payload:{title:'包内保存检查',scheduledDate:'2026-10-29',completed:true},occurredAt:new Date().toISOString()};
+  const saved=await api('commands',{commands:[command],serverEpoch:auth.serverEpoch},auth.token);assert.equal(saved.receipts[0].status,'applied');
+  const schedule={...command,opId:randomUUID(),entityType:'schedules',entityId:'package-meeting',payload:{title:'日程包内检查',scheduledDate:'2026-12-02',time:'14:30'},changedFields:['title','scheduledDate','time']};
+  assert.equal((await api('commands',{commands:[schedule],serverEpoch:auth.serverEpoch},auth.token)).receipts[0].status,'applied');
+  const backup=await api('backup',{},auth.token);assert.equal(backup.state.collections.schedules[0].time,'14:30');assert.equal(backup.manifest.counts.schedules,1);assert.equal(backup.state.collections.tasks[0].title,'包内保存检查');assert.equal(backup.state.collections.rewards.reduce((n,r)=>n+r.delta,0),30);checks.push('confirmed save, unique reward, complete backup');
+  child.stdin.write('shutdown\n');assert.equal((await exit)[0],0);checks.push('normal close flushes service');
+}finally{if(child.exitCode===null){child.stdin.end();await exit;}}
+const hashes=Object.fromEntries(await Promise.all(files.map(async f=>[path.relative(target,f).replaceAll('\\','/'),createHash('sha256').update(await readFile(f)).digest('hex')])));
+const result={createdAt:new Date().toISOString(),tag,round,version:version.version,ok:true,checks,files:relative.length,hashes,nativeWindowVisualTest:'See the release-specific native acceptance report; this script verifies the package and local service.',userDataTouched:false};
+await writeFile(path.join(root,'reports','desktop-package-'+round+'.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({...result,hashes:undefined}));
